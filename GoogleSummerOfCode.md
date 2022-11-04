@@ -249,7 +249,7 @@ Contribution guidelines can be found [here](https://github.com/openvinotoolkit/o
 
 ## Contact us
 
-1. Subscribe to our GSoC [mailing list](https://lists.01.org/postorius/lists/gsoc.lists.01.org/)
-2. Start a new thread by sending an e-mail to [gsoc@lists.01.org](mailto:gsoc@lists.01.org)
+1. Subscribe to our GSoC [mailing list](https://lists.linuxfoundation.org/mailman/listinfo/openvino-gsoc)
+2. Start a new thread by sending an e-mail to [openvino-gsoc@lists.linuxfoundation.org](mailto:openvino-gsoc@lists.linuxfoundation.org)
 
-Please contact early to discuss your application with the mentor.
+Please contact us early to discuss your application with the mentor.
