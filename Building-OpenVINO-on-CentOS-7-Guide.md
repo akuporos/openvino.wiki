@@ -71,6 +71,8 @@ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../openvino_dist \
 make --jobs=$(nproc --all)
 make install
 ```
+** Please double check the name of your python library and header folder, if has `m` suffix or not. The `m` flag has been removed from the suffix of dynamic library filenames since Python3.8.
+
 Install built python wheel for OpenVINO runtime and OpenVINO-dev tools
 ```sh
 python3 -m pip install openvino-dev --find-links <openvino_repo>/openvino_dist/tools
