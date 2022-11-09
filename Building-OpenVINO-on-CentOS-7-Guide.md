@@ -142,3 +142,19 @@ Run CMake to set OpenVINO build configuration and build. The package will use sy
 `gflags (2.1.1) is found at /usr/lib64/cmake/gflags`
 
 3. Then continue to compile and install the OpenVINO.
+
+### 4.2 Cannot satisfy wheel version
+
+```
+ERROR: Could not find a version that satisfies the requirement wheel>=0.38.1
+```
+#### Root cause:
+- This issue may happens when the user downloading python dependencies with an internal python source which may still not update. OpenVINO requires the wheel>=0.38.1 due to the API of wheel.vendored.packaging.tags has been changed since 0.38.1. 
+
+To solve the above issue:
+- Please download wheel>=0.38.1 package from [pypi](https://pypi.org/project/wheel/0.38.1/#history), and install manually:
+
+```
+python3 -m pip install -r ./src/bindings/python/wheel/requirements-dev.txt
+python3 -m pip install <pkg_path>/wheel-<0.38.*>-py3-none-any.whl
+```
