@@ -1,6 +1,6 @@
 ## Build for Raspbian Stretch* OS
 
-> **NOTE**: Only the MYRIAD plugin is supported.
+> **NOTE**: MYRIAD plugin and [ARM CPU plugin](https://github.com/openvinotoolkit/openvino_contrib/tree/master/modules/arm_plugin) are supported. The detailed instruction how to build ARM plugin is available in [OpenVINO contrib wiki](https://github.com/openvinotoolkit/openvino_contrib/wiki/How-to-build-ARM-CPU-plugin).
 
 ## Table of content
 
@@ -24,39 +24,55 @@ You can compile the Inference Engine for Raspberry Pi\* in one of the two ways:
 Native compilation of the Inference Engine is the most straightforward solution. However, it might take at least one hour to complete on Raspberry Pi\* 3.
 
 1. Install dependencies:
-
+* for MYRIAD support only:
   ```bash
   sudo apt-get update
   sudo apt-get install -y git cmake libusb-1.0-0-dev
   ```
-
-2. Go to the cloned `openvino` repository:
+* for both MYRIAD and ARM CPU plugins support:
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y git cmake libusb-1.0-0-dev scons build-essential
+  ```
+2. Clone needed repositories:
+* for MYRIAD support only:
+```
+git clone --recurse-submodules --single-branch --branch=master https://github.com/openvinotoolkit/openvino.git 
+```
+* for both MYRIAD and ARM CPU plugins support:
+```
+git clone --recurse-submodules --single-branch --branch=master https://github.com/openvinotoolkit/openvino.git 
+git clone --recurse-submodules --single-branch --branch=master https://github.com/openvinotoolkit/openvino_contrib.git 
+```
+3. Go to the cloned `openvino` repository:
 
   ```bash
   cd openvino
   ```
-
-3. Initialize submodules:
-
-  ```bash
-  git submodule update --init --recursive
-  ```
-
 4. Create a build folder:
 
   ```bash
   mkdir build && cd build
   ```
-
 5. Build the Inference Engine:
-
+* for MYRIAD support only:
   ```bash
-  cmake -DCMAKE_BUILD_TYPE=Release -DTHREADING=SEQ .. && make
+  cmake -DCMAKE_BUILD_TYPE=Release \
+        -DTHREADING=SEQ \
+  .. && make
+  ```
+* for both MYRIAD and ARM CPU plugins support:
+  ```bash
+  cmake -DCMAKE_BUILD_TYPE=Release \
+        -DTHREADING=SEQ \
+        -DIE_EXTRA_MODULES=<OPENVINO_CONTRIB_PATH>/openvino_contrib/modules/arm_plugin \
+        -DARM_COMPUTE_SCONS_JOBS=$(nproc --all) \
+  .. && make
   ```
 
 ### Cross Compilation Using Docker*
 
-  To cross-compile using pre-configured `Dockerfile` one can follow the following instruction: [Build OpenCV, OpenVINO™ and the plugin using pre- 
+  To cross-compile MYRIAD and ARM CPU plugins using pre-configured `Dockerfile` you can use the following instruction: [Build OpenCV, OpenVINO™ and the plugin using pre- 
 configured Dockerfile](https://github.com/openvinotoolkit/openvino_contrib/wiki/How-to-build-ARM-CPU-plugin#approach-1-build-opencv-openvino-and-the-plugin-using-pre-configured-dockerfile-cross-compiling-the-preferred-way). Otherwise follow the next few steps.
 
   This compilation was tested on the following configuration:
@@ -87,28 +103,34 @@ with the following content:
   USER root
 
   RUN dpkg --add-architecture armhf && \
-      apt-get update && \
-      apt-get install -y --no-install-recommends \
-      build-essential \
-      crossbuild-essential-armhf \
-      git \
-      wget \
-      libusb-1.0-0-dev:armhf \
-      libgtk-3-dev:armhf \
-      libavcodec-dev:armhf \
-      libavformat-dev:armhf \
-      libswscale-dev:armhf \
-      libgstreamer1.0-dev:armhf \
-      libgstreamer-plugins-base1.0-dev:armhf \
-      libpython3-dev:armhf \
-      python3-pip \
-      python-minimal \
-      python-argparse
+    apt-get update && \
+    apt-get install -y --no-install-recommends -f -o Dpkg::Options::="--force-confnew" \
+        build-essential \
+        libusb-1.0-0-dev:armhf \
+        software-properties-common \
+        crossbuild-essential-armhf \
+        zlib1g-dev \
+        libffi-dev \
+        libssl-dev \
+        chrpath \
+        libssl-dev \
+        libprotobuf-dev \
+        libprotoc-dev \
+        protobuf-compiler \
+        python3-dev \
+        libpython3-dev:armhf \
+        libgtk-3-dev:armhf \
+        libavcodec-dev:armhf \
+        libavformat-dev:armhf \
+        libswscale-dev:armhf \
+        libhwloc-dev:armhf \
+        # For ARM CPU plugin
+        scons
 
-  RUN wget https://www.cmake.org/files/v3.14/cmake-3.14.3.tar.gz && \
-      tar xf cmake-3.14.3.tar.gz && \
-      (cd cmake-3.14.3 && ./bootstrap --parallel=$(nproc --all) && make --jobs=$(nproc --all) && make install) && \
-      rm -rf cmake-3.14.3 cmake-3.14.3.tar.gz
+  RUN wget https://www.cmake.org/files/v3.21/cmake-3.21.7.tar.gz && \
+    tar xf cmake-3.21.7.tar.gz && \
+    (cd cmake-3.21.7 && ./bootstrap --parallel=$(nproc --all) && make --jobs=$(nproc --all) && make install) && \
+    rm -rf cmake-3.21.7 cmake-3.21.7.tar.gz
 
   RUN git config --global user.name "Your Name" && \
       git config --global user.email "you@example.com"
@@ -125,7 +147,7 @@ with the following content:
 5. Run Docker\* container with mounted source code folder from host:
 
   ```bash
-  docker run -it -v /absolute/path/to/openvino:/openvino ie_cross_armhf /bin/bash
+  docker run -it -v /absolute/path/to/openvino:/openvino ie_cross_armhf -v /absolute/path/to/openvino_contrib:/openvino_contrib ie_cross_armhf ie_cross_armhf /bin/bash
   ```
 
 6. While in the container:
@@ -146,14 +168,16 @@ with the following content:
 
       ```bash
       cmake -DCMAKE_BUILD_TYPE=Release \
-          -DCMAKE_TOOLCHAIN_FILE="../cmake/arm.toolchain.cmake" \
-          -DTHREADS_PTHREAD_ARG="-pthread" ..
+       -DCMAKE_TOOLCHAIN_FILE="../cmake/arm.toolchain.cmake" \
+       -DTHREADING=SEQ \
+       -DIE_EXTRA_MODULES=/openvino_contrib/modules/arm_plugin \
+       -DTHREADS_PTHREAD_ARG="-pthread" \
+       -DARM_COMPUTE_SCONS_JOBS=$(nproc --all) .. && \
       make --jobs=$(nproc --all)
       ```
 
 7. Press **Ctrl+D** to exit from Docker. You can find the resulting binaries
-   in the `openvino/bin/armv7l/` directory and the OpenCV*
-   installation in the `openvino/inference-engine/temp`.
+   in the `openvino/bin/armv7l/` directory.
 
 >**NOTE**: Native applications that link to cross-compiled Inference Engine
 library require an extra compilation flag `-march=armv7-a`.
