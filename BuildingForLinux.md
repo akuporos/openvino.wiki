@@ -17,7 +17,7 @@ The software was validated on:
 
 - [CMake] 3.13 or higher
 - GCC 7.5 or higher to build OpenVINO Runtime
-- Python 3.6 or higher for OpenVINO Runtime Python API
+- Python 3.7 or higher for OpenVINO Runtime Python API
 - (Optional) [Install Intel® Graphics Compute Runtime for OpenCL™ Driver package 19.41.14441] to enable inference on Intel integrated GPUs.
 
 ### Build Steps
