@@ -14,7 +14,7 @@ The software was validated on:
 - [CMake]\* 3.14 or higher
 - Microsoft\* Visual Studio 2019, version 16.8 or later
 - (Optional) Intel® Graphics Driver for Windows* (30.0) [driver package].
-- Python 3.6 or higher for OpenVINO Runtime Python API
+- Python 3.7 or higher for OpenVINO Runtime Python API
 - [Git for Windows*]
 
 ### Build Steps
@@ -94,6 +94,17 @@ The software was validated on:
      -DPYTHON_LIBRARY="C:\Program Files\Python37\libs\python37.lib" ^
      -DPYTHON_INCLUDE_DIR="C:\Program Files\Python37\include"
      ```
+  3. To build a wheel package (.whl), enable the `-DENABLE_WHEEL=ON` option in the CMake step above (Step 4):
+  4. After the build process finishes, export the newly built Python libraries to the user environment variables:
+     ```
+     set PYTHONPATH=<openvino_repo>/bin/intel64/Release/python_api/python3.7;%PYTHONPATH%
+     set OPENVINO_LIB_PATH=<openvino_repo>/bin/intel64/Release;%OPENVINO_LIB_PATH%
+     ```
+     or install the wheel with pip:
+     ```
+     pip install <openvino_repo>/build/wheel/openvino-2022.2.0-000-cp37-cp37-win_amd64.whl
+     ```
+
 
 - OpenVINO runtime compilation options:
   `-DENABLE_OV_ONNX_FRONTEND=ON` enables the building of the ONNX importer.
