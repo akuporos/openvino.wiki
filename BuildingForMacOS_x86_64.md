@@ -27,7 +27,7 @@ The software was validated on:
   % brew install git-lfs
   ``` 
 - The step to install python and python libraries is different depending on host architecture:
-  - **x86_64** Python\* 3.6 or higher for the OpenVINO Runtime Python API, Development tools (Model Optimizer, POT and others):
+  - **x86_64** Python\* 3.7 or higher for the OpenVINO Runtime Python API, Development tools (Model Optimizer, POT and others):
   ```sh
   % # let's have a look what python versions are available in brew
   % brew search python
