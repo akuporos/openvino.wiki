@@ -31,7 +31,7 @@
         * [[OpenCL Runtime issues troubleshooting|GPUPluginDriverTroubleshooting]]
         * [[GPU plugin unit test|GPU plugin unit test]]
     * [[HETERO plugin architecture|HeteroPluginArchitecture]]
-    * [[Snippets|SS]]
+    * [[Snippets|Snipets]]
         * [[SnippetS design guide|SnippetS]]
         * [[CPU target for SnippetS code generator|cpuTarget]]
     * [[Sample for IE C++/C/Python API|SampleContribute]]
