@@ -30,7 +30,7 @@
 * [[HETERO plugin architecture|HeteroPluginArchitecture]]
 * [[MULTI plugin architecture|Multi-Arch]]
 * [[AUTO plugin architecture|Auto-Arch]]
-* [[Snippets|SS]]
+* [[Snippets|Snipets]]
     * [[SnippetS design guide|SnippetS]]
     * [[CPU target for SnippetS code generator|cpuTarget]]
 * [[Proxy plugin (Concept)|Proxy-plugin-(concept)]]
