@@ -25,7 +25,6 @@
 ## Developer documentation
 
 * Inference Engine architecture
-* [[OpenVINO Python API |OpenVINOPythonAPIDevelopersDocs]]
 * [[CPU plugin |CPUPluginDevelopersDocs]]
 * [[GPU plugin |GPUPluginDevelopersDocs]]
 * [[HETERO plugin architecture|HeteroPluginArchitecture]]
