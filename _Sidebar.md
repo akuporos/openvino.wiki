@@ -11,6 +11,7 @@
     * [[Building static libraries|StaticLibraries]]
 * [[Developer documentation|https://github.com/openvinotoolkit/openvino/wiki#developer-documentation]]
     * Inference Engine architecture
+    * [[OpenVINO Python API |OpenVINOPythonAPIDevelopersDocs]]
     * [[CPU plugin|CPUPluginDevelopersDocs]]
         * [[Debug capabilities|CPUPluginDebugCapabilities]]
         * [[Performance analysis using ITT counters|PerformanceAnalysisUsingITTcounters]]
