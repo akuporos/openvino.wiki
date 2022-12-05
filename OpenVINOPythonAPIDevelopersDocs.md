@@ -1,6 +1,7 @@
 # OpenVINO Python API developers docs
 
-OpenVINO Python API is a part of the [OpenVINO toolkit](https://github.com/openvinotoolkit/openvino). The component is responsible for:
+OpenVINO Python API is a part of the [OpenVINO toolkit](https://github.com/openvinotoolkit/openvino). 
+The component is responsible for:
 
 * Bindings of OpenVINO - allowing users to use the OpenVINO library in their Python code. Python API provides bindings to basic and advanced APIs from OpenVINO Runtime.
 * Extending OpenVINO with pythonic features - on top of direct translations from C++, Python API component:
