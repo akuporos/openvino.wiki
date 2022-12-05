@@ -1,6 +1,6 @@
 OpenVINO Python API has the following structure:
 
-```
+<pre>
 src/bindings/python
             ├── docs                                          - root folder for Python API
             ├── src
@@ -35,10 +35,10 @@ src/bindings/python
             │    ├── test_onnx                                -
             │    └── test_utils                               -
             ├── thirdparty
-            │    └── pybind11                                 - <pre><a href="https://github.com/pybind/pybind11">pybind11</a></pre> library which is used for building Python API 2.0
+            │    └── pybind11                                 - <a href="https://github.com/pybind/pybind11">pybind11</a> library which is used for building Python API 2.0
             ├── wheel                                         -
             ├── requirements.txt
             ├── requirements_test.txt
             └── setup.cfg
 
-```
+</pre>
