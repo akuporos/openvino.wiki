@@ -1,4 +1,4 @@
-OpenVINO PYTHON API has the following structure:
+OpenVINO Python API has the following structure:
 
 ```
 src/bindings/python
@@ -21,7 +21,7 @@ src/bindings/python
             │               ├── test_utils                    -
             │               ├── utils                         -
             │               └── pyopenvino.cpp                -  
-            ├── tests                                         - tests for Python API 2.0 (2022.1 release +)
+            ├── tests                                         - tests for Python API 2.0 (2022.1 release and newer)
             │    ├── mock                                     -
             │    ├── test_frontend                            - 
             │    ├── test_graph                               -
@@ -35,7 +35,7 @@ src/bindings/python
             │    ├── test_onnx                                -
             │    └── test_utils                               -
             ├── thirdparty
-            │    └── pybind11                                 - [pybind11](https://github.com/pybind/pybind11) library which is used for building Python API 2.0
+            │    └── pybind11                                 - <pre><code><a href="https://github.com/pybind/pybind11">pybind11</a></code></pre> library which is used for building Python API 2.0
             ├── wheel                                         -
             ├── requirements.txt
             ├── requirements_test.txt
