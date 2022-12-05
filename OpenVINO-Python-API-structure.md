@@ -35,7 +35,7 @@ src/bindings/python
             │    ├── test_onnx                                -
             │    └── test_utils                               -
             ├── thirdparty
-            │    └── pybind11                                 - <pre><code><a href="https://github.com/pybind/pybind11">pybind11</a></code></pre> library which is used for building Python API 2.0
+            │    └── pybind11                                 - <pre><a href="https://github.com/pybind/pybind11">pybind11</a></pre> library which is used for building Python API 2.0
             ├── wheel                                         -
             ├── requirements.txt
             ├── requirements_test.txt
