@@ -9,6 +9,6 @@ OpenVINO Python API is a part of the [OpenVINO toolkit](https://github.com/openv
     * Provides shortcuts and helpers with more pythonic design.
     * Allows to apply advanced concepts, like shared memory, to take full advantage of OpenVINO.
 
-- [[OpenVINO Python API structure|PythonAPIStructure]]
+- [[OpenVINO Python API structure|OpenVINO Python API structure]]
 - [[How to debug Python API|PythonAPIDebugging]]
 - [[Python API tests|PythonAPITests]]
