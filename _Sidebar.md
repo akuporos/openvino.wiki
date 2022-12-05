@@ -12,7 +12,7 @@
 * [[Developer documentation|https://github.com/openvinotoolkit/openvino/wiki#developer-documentation]]
     * Inference Engine architecture
     * [[OpenVINO Python API |OpenVINOPythonAPIDevelopersDocs]]
-        * [[Source code structure|PythonAPIStructure]]
+        * [[Python API code structure|OpenVINO Python API structure]]
         * [[How to debug Python API|PythonAPIDebugging]]
         * [[Python API tests|PythonAPITests]]
     * [[CPU plugin|CPUPluginDevelopersDocs]]
