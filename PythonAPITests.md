@@ -6,7 +6,7 @@ In the following instructions, for all commands, we assume that they are execute
 
 For testing OpenVINO Python API you need to do next steps:
 
-1) Change directory to the Python API root folder from the root repository:
+1) Change directory to the Python API root folder:
 ```
 cd src/bindings/python
 ```
