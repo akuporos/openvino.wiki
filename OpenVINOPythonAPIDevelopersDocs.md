@@ -12,4 +12,4 @@ The component is responsible for:
 
 - [[Python API code structure|OpenVINO Python API structure]]
 - [[How to debug Python API|PythonAPIDebugging]]
-- [[Python API tests|PythonAPITests]]
+- [[testing of Python API|PythonAPITests]]
