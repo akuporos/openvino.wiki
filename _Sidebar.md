@@ -14,7 +14,7 @@
     * [[OpenVINO Python API |OpenVINOPythonAPIDevelopersDocs]]
         * [[Python API code structure|OpenVINO Python API structure]]
         * [[How to debug Python API|PythonAPIDebugging]]
-        * [[Python API tests|PythonAPITests]]
+        * [[testing of Python API|PythonAPITests]]
     * [[CPU plugin|CPUPluginDevelopersDocs]]
         * [[Debug capabilities|CPUPluginDebugCapabilities]]
         * [[Performance analysis using ITT counters|PerformanceAnalysisUsingITTcounters]]
